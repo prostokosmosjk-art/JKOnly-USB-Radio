@@ -53,12 +53,13 @@ jobs:
           apksigner="$(dirname "$aapt")/apksigner"
           "$apksigner" verify --print-certs "$source"
           sha256sum "$source"
+          notes="release-notes/$VERSION.md"
+          test -s "$notes"
           if gh release view "$tag" >/dev/null 2>&1; then
             mkdir -p "$RUNNER_TEMP/verify"
             gh release download "$tag" --pattern "$file" --dir "$RUNNER_TEMP/verify"
             cmp "$source" "$RUNNER_TEMP/verify/$file"
+            gh release edit "$tag" --notes-file "$notes"
           else
-            notes="release-notes/$VERSION.md"
-            test -s "$notes"
             gh release create "$tag" "$source" --target "$(git rev-parse HEAD)" --title "JKOnly USB Radio $VERSION" --notes-file "$notes" --latest
           fi
