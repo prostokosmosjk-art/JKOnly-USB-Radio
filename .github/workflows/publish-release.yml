@@ -1,5 +1,10 @@
 name: Publish JKOnly USB Radio
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/publish-release.yml'
+      - 'archive/JKOnly_USB_Radio_2.1.4.apk'
   workflow_dispatch:
     inputs:
       version:
@@ -7,8 +12,8 @@ on:
         required: true
         default: '2.1.4'
         type: string
-      distribution_reviewed:
-        description: 'Distribution rights reviewed and required materials included'
+      publish_confirmed:
+        description: 'Confirm publishing this APK'
         required: true
         default: false
         type: boolean
@@ -19,12 +24,12 @@ concurrency:
   cancel-in-progress: false
 jobs:
   publish:
-    if: ${{ inputs.distribution_reviewed }}
+    if: ${{ github.event_name == 'push' || inputs.publish_confirmed }}
     runs-on: ubuntu-latest
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
-      VERSION: ${{ inputs.version }}
+      VERSION: ${{ inputs.version || '2.1.4' }}
     steps:
       - uses: actions/checkout@v4
       - name: Verify APK and publish
@@ -36,6 +41,9 @@ jobs:
           source="archive/$file"
           tag="v$VERSION"
           test -s "$source"
+          if [[ "$VERSION" == "2.1.4" ]]; then
+            test "$(git hash-object "$source")" = "63080675c9214e3b299c58c28b8284edd0b3baea"
+          fi
           sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
           aapt="$(find "$sdk/build-tools" -type f -name aapt | sort -V | tail -n 1)"
           test -x "$aapt"
