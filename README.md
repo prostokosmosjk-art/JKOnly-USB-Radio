@@ -6,7 +6,7 @@
 
 **Актуальная тестовая сборка: 2.1.5 (17.12.2026), Android 8.0+.**
 
-[Релизы и APK](https://github.com/prostokosmosjk-art/JKOnly-USB-Radio/releases) · [Тема 4PDA](https://4pda.to/forum/index.php?showtopic=1131839)
+[Скачать APK 2.1.5](https://github.com/prostokosmosjk-art/JKOnly-USB-Radio/releases/download/v2.1.5/JKOnly_USB_Radio_2.1.5.apk) · [Релизы и APK](https://github.com/prostokosmosjk-art/JKOnly-USB-Radio/releases) · [Тема 4PDA](https://4pda.to/forum/index.php?showtopic=1131839)
 
 ## Спектральный анализ
 
@@ -67,7 +67,7 @@ USB Radio не является системным драйвером Android: �
 ## Ссылки
 
 - [Релизы JKOnly USB Radio](https://github.com/prostokosmosjk-art/JKOnly-USB-Radio/releases)
-- [Скачать APK 2.1.5 (архив репозитория)](https://github.com/prostokosmosjk-art/JKOnly-USB-Radio/raw/main/archive/JKOnly_USB_Radio_2.1.5.apk)
+- [Скачать APK 2.1.5](https://github.com/prostokosmosjk-art/JKOnly-USB-Radio/releases/download/v2.1.5/JKOnly_USB_Radio_2.1.5.apk) · [Описание релиза](https://github.com/prostokosmosjk-art/JKOnly-USB-Radio/releases/tag/v2.1.5)
 - [Скачать предыдущую версию APK 2.1.4](https://github.com/prostokosmosjk-art/JKOnly-USB-Radio/releases/download/v2.1.4/JKOnly_USB_Radio_2.1.4.apk)
 
 ## Статус распространения
