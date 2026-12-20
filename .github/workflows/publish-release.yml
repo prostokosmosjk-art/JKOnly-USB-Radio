@@ -40,7 +40,9 @@ jobs:
           file="JKOnly_USB_Radio_${VERSION}.apk"
           source="archive/$file"
           tag="v$VERSION"
-          test -s "$source"
+          test -s "$source" || { echo "APK missing: $source"; exit 1; }
+          git hash-object "$source"
+          ls -l "$source"
           if [[ "$VERSION" == "2.1.4" ]]; then
             test "$(git hash-object "$source")" = "63080675c9214e3b299c58c28b8284edd0b3baea"
           elif [[ "$VERSION" == "2.1.5" ]]; then
@@ -50,8 +52,9 @@ jobs:
           fi
           sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
           aapt="$(find "$sdk/build-tools" -type f -name aapt | sort -V | tail -n 1)"
-          test -x "$aapt"
+          test -x "$aapt" || { echo "aapt not found"; exit 1; }
           badging="$("$aapt" dump badging "$source")"
+          printf '%s\n' "$badging" | head -n 5
           printf '%s\n' "$badging" | grep -F "package: name='ru.jkonly.signalvision.usbpack'"
           printf '%s\n' "$badging" | grep -F "versionName='$VERSION'"
           apksigner="$(dirname "$aapt")/apksigner"
