@@ -48,13 +48,13 @@ jobs:
           elif [[ "$VERSION" == "2.1.5" ]]; then
             test "$(git hash-object "$source")" = "e09b5a73934e4d0461675f17ef03daa18ff690ce"
           elif [[ "$VERSION" == "2.1.6" ]]; then
-            test "$(git hash-object "$source")" = "44eb2eb3fcb523749fcfa6c745d7be7528acbf52"
+            test "$(git hash-object "$source")" = "86c14c13ecc1a97b81c367d1d13863043c4ed2aa"
           fi
           sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
           aapt="$(find "$sdk/build-tools" -type f -name aapt | sort -V | tail -n 1)"
           test -x "$aapt" || { echo "aapt not found"; exit 1; }
           badging="$("$aapt" dump badging "$source")"
-          printf '%s\n' "$badging" | head -n 5
+          printf '%s\n' "$badging" | sed -n '1,5p'
           printf '%s\n' "$badging" | grep -F "package: name='ru.jkonly.signalvision.usbpack'"
           printf '%s\n' "$badging" | grep -F "versionName='$VERSION'"
           apksigner="$(dirname "$aapt")/apksigner"
