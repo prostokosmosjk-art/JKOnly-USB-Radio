@@ -4,13 +4,13 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/publish-release.yml'
-      - 'archive/JKOnly_USB_Radio_2.1.5.apk'
+      - 'archive/JKOnly_USB_Radio_2.1.6.apk'
   workflow_dispatch:
     inputs:
       version:
         description: 'APK version (e.g. 2.1.5)'
         required: true
-        default: '2.1.5'
+        default: '2.1.6'
         type: string
       publish_confirmed:
         description: 'Confirm publishing this APK'
@@ -29,7 +29,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
-      VERSION: ${{ inputs.version || '2.1.5' }}
+      VERSION: ${{ inputs.version || '2.1.6' }}
     steps:
       - uses: actions/checkout@v4
       - name: Verify APK and publish
@@ -45,6 +45,8 @@ jobs:
             test "$(git hash-object "$source")" = "63080675c9214e3b299c58c28b8284edd0b3baea"
           elif [[ "$VERSION" == "2.1.5" ]]; then
             test "$(git hash-object "$source")" = "e09b5a73934e4d0461675f17ef03daa18ff690ce"
+          elif [[ "$VERSION" == "2.1.6" ]]; then
+            test "$(git hash-object "$source")" = "44eb2eb3fcb523749fcfa6c745d7be7528acbf52"
           fi
           sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
           aapt="$(find "$sdk/build-tools" -type f -name aapt | sort -V | tail -n 1)"
